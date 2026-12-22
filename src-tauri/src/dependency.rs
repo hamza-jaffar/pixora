@@ -11,8 +11,10 @@ pub(crate) struct DependencyStatus {
 }
 
 fn executable_version(executable: &Path, version_arg: &str) -> Option<String> {
-    Command::new(executable)
-        .arg(version_arg)
+    let mut command = Command::new(executable);
+    command.arg(version_arg);
+    crate::tools::hide_console(&mut command);
+    command
         .output()
         .ok()
         .filter(|output| output.status.success())

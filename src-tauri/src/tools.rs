@@ -1,5 +1,16 @@
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use tauri::{AppHandle, Manager, path::BaseDirectory};
+
+#[cfg(windows)]
+pub(crate) fn hide_console(command: &mut Command) {
+    use std::os::windows::process::CommandExt;
+
+    command.creation_flags(0x08000000);
+}
+
+#[cfg(not(windows))]
+pub(crate) fn hide_console(_: &mut Command) {}
 
 pub(crate) fn resolve_tool(app: &AppHandle, name: &str) -> PathBuf {
     let filename = if cfg!(windows) {

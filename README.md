@@ -78,7 +78,8 @@ Make sure you have the following installed:
 - [Rust](https://www.rust-lang.org/tools/install)
 - [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
 - [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
-- FFmpeg and FFprobe
+
+Windows releases bundle FFmpeg and FFprobe. For Windows development builds, keep `ffmpeg.exe` and `ffprobe.exe` in `src-tauri/resources/ffmpeg/`; Pixora falls back to tools on `PATH` when those files are absent.
 
 ### Clone the repository
 

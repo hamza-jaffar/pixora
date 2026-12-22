@@ -45,7 +45,8 @@ pub(crate) async fn probe_video(app: tauri::AppHandle, path: String) -> Result<V
 }
 
 fn probe_video_sync(path: PathBuf, ffprobe_path: &Path) -> Result<VideoInfo, String> {
-    let output = Command::new(ffprobe_path)
+    let mut command = Command::new(ffprobe_path);
+    command
         .args([
             "-v",
             "error",
@@ -54,16 +55,16 @@ fn probe_video_sync(path: PathBuf, ffprobe_path: &Path) -> Result<VideoInfo, Str
             "-of",
             "json",
         ])
-        .arg(&path)
-        .output()
-        .map_err(|error| {
-            if error.kind() == ErrorKind::NotFound {
-                "FFprobe is required for video support. Install FFmpeg/FFprobe and add them to PATH."
-                    .to_string()
-            } else {
-                format!("Unable to start FFprobe: {error}")
-            }
-        })?;
+        .arg(&path);
+    crate::tools::hide_console(&mut command);
+    let output = command.output().map_err(|error| {
+        if error.kind() == ErrorKind::NotFound {
+            "FFprobe is required for video support. Install FFmpeg/FFprobe and add them to PATH."
+                .to_string()
+        } else {
+            format!("Unable to start FFprobe: {error}")
+        }
+    })?;
     if !output.status.success() {
         return Err(format!(
             "FFprobe could not read {}: {}",
@@ -169,6 +170,7 @@ fn process_video_sync(options: VideoProcessOptions) -> Result<MediaResult, Strin
         _ => ((100 - quality as u16) * 51 / 100).to_string(),
     };
     let mut command = Command::new(ffmpeg_path);
+    crate::tools::hide_console(&mut command);
     command.args(["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i"]);
     command
         .arg(&input)

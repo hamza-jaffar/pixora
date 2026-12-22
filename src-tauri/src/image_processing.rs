@@ -250,12 +250,14 @@ pub(crate) fn optimize_image_sync(
             "webp".to_string(),
             output.to_string_lossy().to_string(),
         ]);
-        let ffmpeg = Command::new(ffmpeg_path)
+        let mut command = Command::new(ffmpeg_path);
+        command
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn();
+            .stderr(Stdio::null());
+        crate::tools::hide_console(&mut command);
+        let ffmpeg = command.spawn();
 
         match ffmpeg {
             Ok(mut process) => {
