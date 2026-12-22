@@ -4,7 +4,7 @@
 
 **Compress. Convert. Optimize.**
 
-Pixora is a desktop application for optimizing and converting images and videos. It brings powerful media processing capabilities into one simple, modern interface, allowing users to process individual files or entire folders in a single batch.
+Pixora is a desktop application developed by **Degvora** for optimizing and converting images and videos. It brings powerful media processing capabilities into one simple, modern interface, allowing users to process individual files or entire folders in a single batch.
 
 Built with Tauri 2, React, TypeScript, Rust, and FFmpeg.
 
@@ -79,28 +79,28 @@ Make sure you have the following installed:
 - [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
 - [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 
-Windows releases bundle FFmpeg and FFprobe. For Windows development builds, keep `ffmpeg.exe` and `ffprobe.exe` in `src-tauri/resources/ffmpeg/`; Pixora falls back to tools on `PATH` when those files are absent.
+Windows releases bundle FFmpeg and FFprobe. For Windows development builds, keep `ffmpeg.exe` and `ffprobe.exe` in `src-tauri/resources/ffmpeg/`. Pixora falls back to tools on `PATH` when those files are absent.
 
-### Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/hamza-jaffar/Pixora.git
 cd Pixora
 ```
 
-### Install dependencies
+### Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Run development server
+### Run Development Server
 
 ```bash
 npm run tauri dev
 ```
 
-### Build application
+### Build Application
 
 ```bash
 npm run tauri build
@@ -134,18 +134,48 @@ Pixora is currently under active development. Features, performance, and compati
 
 ---
 
-## Contributing
+## Bug Reports & Feedback
 
-Contributions, suggestions, and bug reports are welcome.
+Found a bug or have an idea for improvement?
 
-If you find an issue or have an idea for improvement, feel free to open an issue or submit a pull request.
+You are welcome to open an issue in the [GitHub Issues](../../issues) section.
 
 ---
 
-## License
+## License & Usage Terms
 
-See the repository's LICENSE file for licensing information.
+Pixora is proprietary software owned and developed by **Degvora**.
+
+The source code is publicly available for transparency and personal, non-commercial use is permitted under the terms of the included proprietary license.
+
+### What You Can Do
+- Download and install Pixora.
+- Use Pixora for personal purposes.
+- Optimize and convert your personal media files.
+
+### What You Cannot Do Without Written Permission
+- Sell or commercially distribute Pixora.
+- Use Pixora to provide paid services or generate revenue.
+- Redistribute or sublicense the software.
+- Copy, modify, or commercially exploit its proprietary components.
+- Claim ownership of Pixora or its original source code.
+
+For commercial licensing and permissions, contact Degvora through its official website.
+
+**Full license:** See the [LICENSE](LICENSE) file.
+
+---
+
+## About Degvora
+
+Pixora is developed and maintained by **Degvora**, a software development company focused on building practical software products and digital solutions.
+
+**Website:** [https://degvora.com](https://degvora.com)
+
+**Tagline:** Smart Tech. Seamless Scale.
 
 ---
 
 **Pixora — Your media, optimized.**
+
+© 2026 Degvora. All rights reserved.
